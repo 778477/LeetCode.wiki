@@ -49,7 +49,42 @@ public:
 
 ## [979. Distribute Coins in Binary Tree](https://leetcode.com/contest/weekly-contest-120/problems/distribute-coins-in-binary-tree/)
 没有思路，囧
+赛后想了一下，可以从一颗只有三个节点(最小满二叉树)的情况分析。
 
+情况1 ： coinCount == nodeCount  
+
+情况2 ： coinCount > nodeCount
+
+情况3 ： coinCount < nodeCount
+
+这三种情况，都需要先内部分配，然后向父节点传递多余的coin。
+
+
+
+```
+class Solution {
+public:
+    int dfs(TreeNode *root, int &ans){
+        if(!root) return 0;
+        
+        if(!root->left && !root->right){
+            return root->val - 1; // n, 0, -n
+        }
+        
+        int leftCoin = dfs(root->left, ans);
+        int rightCoin = dfs(root->right, ans);
+        ans = ans + abs(leftCoin);
+        ans = ans + abs(rightCoin);
+        return root->val - 1 + leftCoin + rightCoin; // subtree n,0,-n
+    }
+    int distributeCoins(TreeNode* root) {
+        int ans = 0;
+        dfs(root, ans);
+        return ans;
+    }
+};
+
+```
 
 ## [980. Unique Paths III](https://leetcode.com/contest/weekly-contest-120/problems/unique-paths-iii/)
 `1 <= grid.length * grid[0].length <= 20`, 数据规模来看可以直接暴力遍历。这里我错误的以为给出的二维数组是 行数和列数是相同的，运行的答案一直是0。 卡了半天，最后在11：56的时候才发现。 一次提交就过了
