@@ -48,7 +48,8 @@ public:
 ```
 
 ## [979. Distribute Coins in Binary Tree](https://leetcode.com/contest/weekly-contest-120/problems/distribute-coins-in-binary-tree/)
-没有思路，囧
+比赛的时候没有思路，囧
+
 赛后想了一下，可以从一颗只有三个节点(最小满二叉树)的情况分析。
 
 情况1 ： coinCount == nodeCount  
@@ -58,8 +59,6 @@ public:
 情况3 ： coinCount < nodeCount
 
 这三种情况，都需要先内部分配，然后向父节点传递多余的coin。
-
-
 
 ```
 class Solution {
