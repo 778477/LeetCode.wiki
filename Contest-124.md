@@ -98,6 +98,9 @@ public:
 };
 ```
 
+## [995. Minimum Number of K Consecutive Bit Flips](https://leetcode.com/problems/minimum-number-of-k-consecutive-bit-flips/description/)
+
+
 ## [996. Number of Squareful Arrays](https://leetcode.com/problems/number-of-squareful-arrays/description/)
 
 题意：给定一个数组，求其中平方排列的个数，平方排列的要求是：数组的相邻元素之和是个平方数。
