@@ -100,6 +100,41 @@ public:
 
 ## [995. Minimum Number of K Consecutive Bit Flips](https://leetcode.com/problems/minimum-number-of-k-consecutive-bit-flips/description/)
 
+赛后，看了一下讨论区。发现直接模拟也可以过。。。
+标准解法应该是 贪心+区间标记
+
+```
+110 / 110 test cases passed.
+Status: Accepted
+Runtime: 5144 ms
+Memory Usage: 16.3 MB
+```
+
+```
+
+class Solution {
+public:
+    int minKBitFlips(vector<int>& A, int K) {
+        int ans = 0;
+        
+        int n = A.size() - K;
+        
+        for(int i=0;i<=n;++i){
+            if(A[i] == 0){
+                ++ans;
+                for(int j = 0;j<K;++j) A[i+j] = 1 - A[i+j];
+            }
+        }
+        
+        for(int i = n; i<A.size(); ++i){
+            if(A[i] == 0) return -1;
+        }
+        
+        return ans;
+    }
+};
+
+```
 
 ## [996. Number of Squareful Arrays](https://leetcode.com/problems/number-of-squareful-arrays/description/)
 
