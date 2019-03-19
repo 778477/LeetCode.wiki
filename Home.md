@@ -19,7 +19,7 @@ UP-POINTING SMALL RED TRIANGLE (&#x1F53C;): 🔼
 DOWN-POINTING SMALL RED TRIANGLE (&#x1F53D;): 🔽
 
 
-## 滑动窗口(sliding window)
+## 滑动窗口(Sliding Window)
 
 &#x1F34F; [713. Subarray Product Less Than K](https://leetcode.com/problems/subarray-product-less-than-k/description/)
 
