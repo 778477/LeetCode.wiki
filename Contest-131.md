@@ -59,7 +59,7 @@ Runtime: 16 ms
 Memory Usage: 19.6 MB
 ```
 
-```
+```C++
 class Solution {
 public:
     const int INF = 1e9 + 7;
@@ -99,7 +99,7 @@ Runtime: 4 ms
 Memory Usage: 8.4 MB
 ```
 
-```
+```C++
 class Solution {
 public:
     bool islc(const char a){
@@ -168,7 +168,7 @@ Runtime: 8 ms
 Memory Usage: 8.9 MB
 ```
 
-```
+```C++
 class Solution {
 public:
     int videoStitching(vector<vector<int>>& c, int T) {
