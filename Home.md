@@ -26,3 +26,9 @@ DOWN-POINTING SMALL RED TRIANGLE (&#x1F53D;): 🔽
 
 
 
+## Other
+ **201905 Google Shanghai SDE phoneinterview #1**
+ 
+    > 给定一个只有01字符的字符串，求1字符个数刚好为k的子串个数
+ 
+   
