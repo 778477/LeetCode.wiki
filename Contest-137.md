@@ -5,13 +5,32 @@
 
 又是第4题做不出来的一天,前三题发挥中规中矩。没有错误提交，但交题还是太慢了。
 
- [Q1. Last Stone Weight](#1046-last-stone-weight)
+ [Q1. Last Stone Weight](#1046-last-stone-weight) 
+```
+70 / 70 test cases passed.
+Status: Accepted
+Runtime: 0 ms
+Memory Usage: 8.4 MB
+```
  
  [Q2. Remove All Adjacent Duplicates In String](#1047-remove-all-adjacent-duplicates-in-string)
- 
+```
+98 / 98 test cases passed.
+Status: Accepted
+Runtime: 40 ms
+Memory Usage: 15.3 MB
+```
  [Q3. Longest String Chain](#1048-longest-string-chain)
 
- [Q4. 1049. Last Stone Weight II](#1049-last-stone-weight-ii)
+```
+71 / 71 test cases passed.
+Status: Accepted
+Runtime: 200 ms
+Memory Usage: 153 MB
+```
+
+
+ [Q4. Last Stone Weight II](#1049-last-stone-weight-ii)
 
 ---
 
@@ -19,12 +38,6 @@
 
 使用`priority_queue`处理即可。每次`pop`出当前堆中的最大值和第二最大值，进行处理
 
-```
-70 / 70 test cases passed.
-Status: Accepted
-Runtime: 0 ms
-Memory Usage: 8.4 MB
-```
 
 ```C++
 class Solution {
@@ -60,12 +73,6 @@ public:
 
 思路是使用`j = i+1`，进行遍历是否存在和当前字符`str[i]`相同的字符元素。注意相同的字符个数一定是要为偶数才能完全消除，若为奇数只能消除`n-1`个，最后需要剩一个字符。也就是说它的消除不会影响前一个字符。
 
-```
-98 / 98 test cases passed.
-Status: Accepted
-Runtime: 40 ms
-Memory Usage: 15.3 MB
-```
 
 ```C++
 class Solution {
@@ -107,13 +114,6 @@ public:
 则最后的答案为记录`dp[n][i]`出现过的最大值。
 `dp[n][i] = max(dp[n][i], dp[n-1][j]), 0 <= i <= count(length==n), 0 <= j <= count(length == n-1)`
 
-
-```
-71 / 71 test cases passed.
-Status: Accepted
-Runtime: 200 ms
-Memory Usage: 153 MB
-```
 
 ```C++
 class Solution {
