@@ -5,13 +5,13 @@
 
 又是第4题做不出来的一天,前三题发挥中规中矩。没有错误提交，但交题还是太慢了。
 
- [Q1. Last Stone Weight](https://github.com/778477/LeetCode/wiki/_new#1046-last-stone-weight)
+ [Q1. Last Stone Weight](#1046-last-stone-weight)
  
- [Q2. Remove All Adjacent Duplicates In String](https://github.com/778477/LeetCode/wiki/_new#1047-remove-all-adjacent-duplicates-in-string)
+ [Q2. Remove All Adjacent Duplicates In String](#1047-remove-all-adjacent-duplicates-in-string)
  
- [Q3. Longest String Chain](https://github.com/778477/LeetCode/wiki/_new#1048-longest-string-chain)
+ [Q3. Longest String Chain](#1048-longest-string-chain)
 
- [Q4. 1049. Last Stone Weight II](https://leetcode.com/contest/weekly-contest-137/problems/last-stone-weight-ii/)
+ [Q4. 1049. Last Stone Weight II](#1049-last-stone-weight-ii)
 
 ---
 
