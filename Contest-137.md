@@ -32,6 +32,13 @@ Memory Usage: 153 MB
 
  [Q4. Last Stone Weight II](#1049-last-stone-weight-ii)
 
+```
+82 / 82 test cases passed.
+Status: Accepted
+Runtime: 8 ms
+Memory Usage: 9.2 MB
+```
+
 ---
 
 ## [1046. Last Stone Weight](https://leetcode.com/contest/weekly-contest-137/problems/last-stone-weight/)
@@ -158,4 +165,128 @@ public:
 ```
 
 
-## [1049. Last Stone Weight II](https://leetcode.com/contest/weekly-contest-137/problems/last-stone-weight-ii/)
+## [1049. Last Stone Weight II](https://leetcode.com/problems/last-stone-weight-ii/description/)
+
+> We have a collection of rocks, each rock has a positive integer weight.
+
+> Each turn, we choose any two rocks and smash them together.  Suppose the stones have weights x and y with x <= y.  The result of this smash is:
+
+> If x == y, both stones are totally destroyed;
+> If x != y, the stone of weight x is totally destroyed, and the stone of weight y has new weight y-x.
+> At the end, there is at most 1 stone left.  Return the smallest possible weight of this stone (the weight is 0 if there are no stones left.)
+
+
+> Note:
+
+> 1 <= stones.length <= 30
+> 1 <= stones[i] <= 100
+
+题目含义：
+和 `last stone weight`题意差不多，区别是这次是可以随意挑选两颗石头进行操作。
+任意挑选两颗石头进行以下操作：
+1. 如果两个石头一样重，则两颗石头可以消失
+2. 如果两个石头不一样重，则两颗石头消失，产生一颗质量为 abs(a-b)的新石头
+
+求最后剩下的石头最小质量是多少？如果没有石头存在，则答案为0
+
+
+题目一开始，我将往一种贪心思路上靠了。是否存在一个操作序列可以使用最后剩下的石头质量最小？
+
+问题的本质是将石头划分为两堆，使得这两堆的质量差最小。
+
+转化为01背包问题
+
+
+```
+78 / 82 test cases passed.
+Status: Time Limit Exceeded
+Submitted: 1 minute ago
+Last executed input:
+[35,33,30,25,19,11,53,40,36,10,31,23,26,13,14,18,33,22,16,22,16,28,16,72,25,23,19]
+```
+
+```C++
+class Solution {
+public:
+    int sum, ans;
+    
+    void dfs(int step, int tmpSum, vector<int>& stones){
+        if(step == stones.size()){
+            ans = min(ans, abs(tmpSum*2 - sum ));
+            return ;
+        }
+        
+        dfs(step + 1, tmpSum + stones[step], stones);
+        dfs(step + 1, tmpSum, stones);
+    }
+    
+    int lastStoneWeightII(vector<int>& stones) {
+        ans = INT_MAX;
+        sum = accumulate(stones.begin(), stones.end(), 0);
+        dfs(0,0,stones);
+        return ans;
+    }
+};
+```
+
+加一下记忆化搜索优化作为剪枝。
+
+
+
+```C++
+class Solution {
+public:
+    int sum, ans;
+    int mem[31][3001] = {-1};
+    
+    void dfs(int step, int tmpSum, vector<int>& stones){
+        
+        if(mem[step][tmpSum] != -1 && mem[step][tmpSum] < abs(tmpSum * - sum)) return ;
+        
+        if(step == stones.size()){
+            ans = min(ans, abs(tmpSum*2 - sum ));
+            return ;
+        }
+        
+        dfs(step + 1, tmpSum + stones[step], stones);
+        dfs(step + 1, tmpSum, stones);
+        mem[step][tmpSum] = ans;
+    }
+    
+    int lastStoneWeightII(vector<int>& stones) {
+        memset(mem, -1, sizeof(int) * 31 * 3001);
+        ans = INT_MAX;
+        sum = accumulate(stones.begin(), stones.end(), 0);
+        dfs(0,0,stones);
+        return ans;
+    }
+};
+```
+
+
+01 背包解法，枚举背包大小
+```C++
+class Solution {
+public:
+    int lastStoneWeightII(vector<int>& stones) {
+        int ans = INT_MAX;
+        int sum = accumulate(stones.begin(), stones.end(), 0);
+        bool dp[1505] = {false};
+        dp[0] = true;
+        
+        for(auto s : stones){
+            for(int i = 1501; i>=s ; --i){
+                dp[i] = dp[i] | dp[i-s];
+            }
+        }
+        
+        for(int i = 1501; i>0; --i){
+            if(dp[i]){
+                ans = min(ans, abs(sum - 2*i));
+            }
+        }
+        
+        return ans;
+    }
+};
+```
