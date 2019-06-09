@@ -85,8 +85,9 @@ public:
 
 ### 实现代码
 
-```C++
+枚举最小字符，递归构造答案。
 
+```C++
 class Solution {
 public:
     string smallestSubsequence(string text) {
@@ -137,6 +138,111 @@ public:
         return target + smallestSubsequence(nextText);
     }
 };
+```
+
+`# 316`的同样贪心解法，使用`stack`来维护当前解。实现上更加优雅
+
+```C++
+
+class Solution {
+public:
+    string removeDuplicateLetters(string s) {
+        string ans = "";
+        unordered_map<char, unsigned> counter;
+        unordered_map<char, bool> viser;
+        
+        for(auto c : s){
+            counter[c]++;
+            viser[c] = false;
+        }
+        
+        
+        for(auto c : s){
+            counter[c]--;
+            if(viser[c]) continue;
+            
+            while(!ans.empty() && ans.back() > c && counter[ans.back()] > 0){
+                viser[ans.back()] = false;
+                ans.pop_back();
+            }
+            
+            viser[c] = true;
+            ans += c;
+        }
+        
+        
+        return ans;
+    }
+};
 
 
+```
+
+## [5084. Insufficient Nodes in Root to Leaf Paths](https://leetcode.com/problems/insufficient-nodes-in-root-to-leaf-paths/description/)
+
+### 题目翻译
+> Given the root of a binary tree, consider all root to leaf paths: paths from the root to any leaf.  (A leaf is a node with no children.)
+
+> A node is insufficient if every such root to leaf path intersecting this node has sum strictly less than limit.
+
+> Delete all insufficient nodes simultaneously, and return the root of the resulting binary tree.
+
+给你一个棵二叉树，求删除`insufficient（不能胜任）`的节点后的二叉树。
+`insufficient`节点的定义是，它的存在会导致经过它的`root-leaf`的`path sum`小于`limit`。
+
+### 解题思路
+这题有无语， 按照`push-down`的思路，在回溯的时候判断 `parent + node->val + max(leftTreeVal, rightTreeVal) < limit` 应该是可以认定这个`node`是`insufficient`的。 但提交之后在`111 / 115 test cases passed.`提示失败。
+
+
+```
+Your input
+[1,2,3,4,-99,-99,7,8,9,-99,-99,12,13,-99,14]
+1
+[3,-3,-3]
+2
+Your answer
+[1,2,3,4,null,null,7,8,9,null,14]
+[3]
+Expected answer
+[1,2,3,4,null,null,7,8,9,null,14]
+[]
+```
+
+看了一下讨论区，网友贴出来的用例`[3,-3,-3],2`。 OJ的标程给出的答案是`[]`，是个错误答案。进而怀疑`111 case`的`Expected `也有可能是错的。给题目点了一个👎。
+
+### 代码实现
+```C++
+
+//111 / 115 test cases passed.
+//Status: Wrong Answer
+
+class Solution {
+public:
+    int dfs(TreeNode *node, int parent, int limit){
+        if(!node) return 0;
+        if(!node->left && !node->right) return node->val;
+        
+        int left = dfs(node->left, parent + node->val, limit);
+        int right = dfs(node->right, parent + node->val, limit);
+        
+        if(node->val + parent + left < limit){
+            node->left = NULL;
+            left = 0;
+        }
+        
+        if(node->val + parent + right < limit){
+            node->right = NULL;
+            right = 0;
+        }
+        
+        return node->val + max(left, right);
+    }
+    TreeNode* sufficientSubset(TreeNode* root, int limit) {
+        if(!root) return root;
+        
+        int val = dfs(root, 0, limit);
+        return root->val + val < limit ? NULL : root;
+        
+    }
+};
 ```
