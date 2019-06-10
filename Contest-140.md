@@ -246,3 +246,5 @@ public:
     }
 };
 ```
+
+果然，这题被重新审查了[Contest-problem-rejudged](https://leetcode.com/problems/insufficient-nodes-in-root-to-leaf-paths/discuss/308787/Contest-problem-rejudged)
