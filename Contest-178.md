@@ -37,7 +37,11 @@ public:
 
 ## 1367. Linked List in Binary Tree
 
-注意：
+遍历枚举当前树的节点是否是链表的头节点。如果是的话，就递归验证子树是否符合要求。
+
+注意：下面这个case是不满足的：
+listNode: [1,4,6]
+TreeNode: [1,2,4,6]
 
 ```C++
 class Solution {
